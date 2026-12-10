@@ -1,0 +1,17 @@
+{
+  "name": "relay",
+  "owner": {
+    "name": "Relay"
+  },
+  "metadata": {
+    "description": "Relay's plugin for your team's workspace."
+  },
+  "plugins": [
+    {
+      "name": "relay",
+      "source": "./plugins/claude-code",
+      "description": "Work in Relay, your team's task tracker: give tasks, do them from plan to review, hand them off and review work. Connects to Relay's MCP server.",
+      "version": "1.0.0"
+    }
+  ]
+}
