@@ -10,7 +10,7 @@ https://houkantracker.org/api/mcp
 
 ## Install
 
-The repository is private: you need access to Houkan-LLC on GitHub, and git signed in to GitHub (for example with `gh auth login`). Without access, download the same plugins from Relay: Settings > Skills and plugins.
+This repository is public: anyone can install from it with git, without a GitHub account. The plugins connect to Relay at https://houkantracker.org. The first time, your agent asks you to sign in to Relay with your Relay account, not your GitHub account, and it can then do only what you can do in Relay.
 
 **Claude Code**
 
@@ -18,19 +18,27 @@ The repository is private: you need access to Houkan-LLC on GitHub, and git sign
 2. `/plugin install relay@relay`
 3. Run `/mcp`, choose `plugin:relay:relay` and sign in to Relay.
 
-Update: `claude plugin marketplace update relay`, then `claude plugin update relay@relay`, and restart Claude Code.
-
 **Codex**
 
 1. `codex plugin marketplace add Houkan-LLC/relay-plugins`
 2. `codex plugin add relay@relay`
 3. `codex mcp login relay` and sign in to Relay.
 
-Update: `codex plugin marketplace upgrade relay`, then `codex plugin add relay@relay`.
-
 **Other agents**
 
-Copy the folders in `skills/` to where your agent reads skills, such as `.agents/skills`, and connect it to the MCP server above (Streamable HTTP, sign in with OAuth).
+Copy the folders in `skills/` to where your agent reads skills, such as `.agents/skills`, and connect it to the MCP server above (Streamable HTTP, sign in to Relay with OAuth).
+
+## Update
+
+New versions are published here. In a terminal:
+
+- **Claude Code:** `claude plugin marketplace update relay`, then `claude plugin update relay@relay`, and restart Claude Code.
+- **Codex:** `codex plugin marketplace upgrade relay`, then `codex plugin add relay@relay`, and start a new session.
+- **Other agents:** copy the folders in `skills/` again.
+
+## Downloads
+
+Use the downloads in Relay instead (Settings > Skills and plugins) for the Claude app, without git, or for a Relay at another address: each Relay builds them for its own address.
 
 ## Changing the skills
 
