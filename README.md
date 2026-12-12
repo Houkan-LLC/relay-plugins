@@ -1,4 +1,4 @@
-# Relay for Claude Code, Codex and other agents (2.1.1)
+# Relay for Claude Code, Codex and other agents (2.2.0)
 
 Skills that teach your agent how your team works in Relay, and the connection to Relay's MCP server:
 https://huokan-task-tracker-senvu.ondigitalocean.app/api/mcp
@@ -10,7 +10,7 @@ https://huokan-task-tracker-senvu.ondigitalocean.app/api/mcp
 
 ## Install
 
-The repository is private: you need access to Houkan-LLC on GitHub, and git signed in to GitHub (for example with `gh auth login`). Without access, download the same plugins from Relay: Profile > Skills and plugins.
+The repository is private: you need access to Houkan-LLC on GitHub, and git signed in to GitHub (for example with `gh auth login`). Without access, download the same plugins from Relay: Settings > Skills and plugins.
 
 **Claude Code**
 

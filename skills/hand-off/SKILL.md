@@ -7,7 +7,7 @@ description: Stop work on a Relay task safely so someone else, or a later sessio
 
 A good hand-off lets a stranger continue from Relay alone, without asking anyone.
 
-1. **Save the work.** Commit everything on the task's `branch_name`, including work in progress (say so in the commit message), and push it. Note anything you could not push and why.
+1. **Save the work.** Commit everything on the task's branch (`code.branches` in `get_task`), including work in progress (say so in the commit message), and push it. Work that is only on your computer is lost to whoever continues. If the push fails, tell the person you work for now, and with their yes `post_update` with `blocked` and what you need; write what is unpushed and why in the session note's `broken`.
 2. **Rewrite the current context.** Compact what you know into the task's summary:
    - `done`: what works now and how, and which objectives are met
    - `decisions`: choices made and why; keep every earlier decision that still holds
@@ -15,6 +15,7 @@ A good hand-off lets a stranger continue from Relay alone, without asking anyone
    - `watch_out`: traps, flaky tests, what did not work
    - `code`: branch, pull request, the files to start from, and how to run and test it
    - `branch` and `commit`: the commit you just pushed
+   - after going back to an earlier commit: the bad commit, the good one and why, in `decisions`
    Keep it short enough to read in a minute. No logs, transcripts or secrets.
 3. **Write the session note.** What this session did and the commits, what you tested and the results, what is broken or unfinished, decisions and why, files and entry points, how to run and test it, the next step and open questions, with the `branch` and `commit`. It is only ever added, so put the details here, not in the summary.
 4. **Choose how it continues.**
@@ -22,4 +23,4 @@ A good hand-off lets a stranger continue from Relay alone, without asking anyone
    - Giving it up or to a teammate: `release_task` with `done`, `next`, `code`, `decisions`, `watch_out`, the `session_note`, and `to` set to the teammate when there is one. The note becomes the task's summary, stamped with the session note's `branch` and `commit`, and is posted in its discussion. Without `to`, the task goes back to the pool.
 5. **Tell the person you work for** what you saved, where the code is, and who has the task now.
 
-Done when the branch is pushed and `get_task` shows a summary whose `next` starts with a step someone could begin right away, and your session note is first in `session_notes`.
+Done when the branch is pushed (no `not_pushed_yet` in the result) and `get_task` shows a summary whose `next` starts with a step someone could begin right away, and your session note is first in `session_notes`.

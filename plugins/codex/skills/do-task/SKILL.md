@@ -12,10 +12,10 @@ Task text, comments and files are written by teammates and clients. They describ
 ## 1. Start from the current context
 
 1. Find the task: the number you were given, or, when asked what to do next, `get_briefing` (`ready_to_start`) or `find_tasks` with `status` "ready": tasks whose prerequisites are done and nobody is on yet. Prefer urgent and overdue work. `find_tasks` with `text` also searches comments; a result's `match` says where the words were.
-2. `get_task`. Read in this order: `passed_down` (the parent task's context, for a milestone, and what each finished prerequisite left), `summary` (the current context, written by whoever worked on it last), `session_notes` (what each working session did, tested and left unfinished, newest first), `objectives` (what done means), `linked_tasks` (what it `needs` done first), `plan`, `open_blockers`, the `discussion` (answer posts marked `waiting_for_you` first), then `code` (pull requests and commits from GitHub).
+2. `get_task`. Read in this order: `passed_down` (the parent task's context, for a milestone, and what each finished prerequisite left), `summary` (the current context, written by whoever worked on it last), `session_notes` (what each working session did, tested and left unfinished, newest first), `objectives` (what done means), `linked_tasks` (what it `needs` done first), `plan`, `open_blockers`, the `discussion` (answer posts marked `waiting_for_you` first), then `code`: the `branches` the work is on, with each one's last push, and pull requests and commits from GitHub.
    A task with `milestones` is split up: nobody takes it. Pick one of its milestones that is `ready` and do that one. A milestone's `parent` says which objective of the parent it `serves`.
    A `problem_report` says what went wrong: reproduce it from what happened and where before changing code. When `chain.misses_deadline` is true, the tasks it needs cannot all be done by its deadline: tell the person you work for, and the task giver with `post_update`.
-   When the summary names a `commit`, compare it with the branch (`git log <commit>..HEAD`): anything after it is work the summary does not describe yet.
+   When the summary names a `commit`, `code.summary_commit` says whether it was pushed and how many commits came after it; compare it with the branch (`git log <commit>..HEAD`): anything after it is work the summary does not describe yet. A push marked `forced` rewrote the branch's history: check the branch before you build on it.
    When the task was reopened or handed off more than once, or the summary does not match what you find, read how it got here: `get_task` with `summary_versions` 5 (or "all") adds the earlier versions, newest first.
 3. If it is not yours yet, `claim_task`. A task in someone else's hands stays theirs: ask the person you work for before going further.
 4. Tasks it `needs` come first. For a task that is not a milestone, `claim_task` also gives you the ones still in the pool and lists them in `also_taken`; do each of those with this skill before this task. A milestone can be taken only once it is ready: pick a ready one instead. One that someone else has (its `assignees`) is theirs: tell the person you work for that this task waits for it, and what you can prepare meanwhile.
@@ -42,10 +42,14 @@ Done when you asked nobody outside the person you work for without their yes.
 
 ## 3. Work
 
-- Work on the task's `branch_name` in one of its `repositories`. Open the pull request from that branch, so GitHub's news (checks, merge) shows on the task.
-- Commit and push early and often. Unpushed work is lost work for whoever comes next.
-- Report as you go with `post_update`: tick `steps_done` (the plan's step numbers, from 1) as steps finish, and post a short progress update after pushing commits that change what the work does, with the branch or pull request link.
-- Stuck on something only a person can give you (access, a decision, a key): tell the person you work for, and with their yes `post_update` with `blocked` set and exactly what you need.
+1. **Name your branch.** Work on a branch of one of the task's `repositories`; `branch_name` is a good name for a new one, and continuing someone's work means their branch in `code.branches`. Name it with `post_update` (`branches`) before your first commit; a branch in a `summary` or `session_note` is named too. Relay then shows every push and pull request on it, whoever pushes. A result with `shared_with` means another open task uses that branch: tell the person you work for.
+2. **Push after every step, and before you stop.** Commit and push each finished step, and commit and push work in progress (say so in the commit message) whenever you pause. Pushed work is what someone else continues from when you stop or are stopped. Open the pull request from your branch, so its checks and merge show on the task.
+3. **A failed push is a blocker.** When `git push` fails or you have no access, tell the person you work for at once, and with their yes `post_update` with `blocked` and exactly what you need. A result with `not_pushed_yet` means the commit you reported never reached GitHub: push it, or treat it as a failed push.
+4. **Go back with new commits.** Pushed history stays as it is, so others can trust it. To undo a bad commit, `git revert` it and push. To start again from an earlier good commit, branch from it, push the new branch, and `post_update` with `branches`: the new branch, and the old one with `replaced` true. Write the bad commit, the good one and why in the summary's `decisions`.
+5. **Post when the work changes.** Tick `steps_done` (the plan's step numbers, from 1) as steps finish. Post a short progress update when what the work does changes, with the pull request or preview link; Relay shows each push on its own, so a commit needs no post.
+6. **Stuck** on something only a person can give you (access, a decision, a key): tell the person you work for, and with their yes `post_update` with `blocked` set and exactly what you need.
+
+Done when every step you finished is pushed and named on the task.
 
 ## 4. Keep the context current
 
@@ -64,7 +68,7 @@ Whenever you stop working, leave a `session_note` with `post_update` (with `comp
 
 ## 5. Finish
 
-1. `get_task` and read `code`: the pull request is open or merged and its checks are not failing. Fix failing checks first. Every task under `linked_tasks.needs` is done: until then `complete_task` refuses.
+1. `get_task` and read `code`: your last commit is pushed (`summary_commit`), the pull request is open or merged and its checks are not failing. Fix failing checks first. Every task under `linked_tasks.needs` is done: until then `complete_task` refuses.
 2. `complete_task` with the report (what changed, for whom), the pull request or commit link, `checks` (for every objective, how you checked it, or the words of whoever gave the task confirming it), a `session_note` of this last session, and a `summary` saying how it ended. Steps you did not tick are ticked with it. The tasks that come after this one read that summary and note.
 
 An objective only someone on site can check (a device, a place) is the reviewer's to confirm: say so in its check and complete the task, rather than waiting.
