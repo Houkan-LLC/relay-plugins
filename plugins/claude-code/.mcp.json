@@ -2,7 +2,7 @@
   "mcpServers": {
     "relay": {
       "type": "http",
-      "url": "https://huokan-task-tracker-senvu.ondigitalocean.app/api/mcp"
+      "url": "https://houkantracker.org/api/mcp"
     }
   }
 }

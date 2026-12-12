@@ -1,7 +1,7 @@
-# Relay for Claude Code, Codex and other agents (2.2.0)
+# Relay for Claude Code, Codex and other agents (2.2.1)
 
 Skills that teach your agent how your team works in Relay, and the connection to Relay's MCP server:
-https://huokan-task-tracker-senvu.ondigitalocean.app/api/mcp
+https://houkantracker.org/api/mcp
 
 - give-task: turns what you want into clear tasks, or milestones, asking plain questions with suggested answers
 - do-task: takes a ready task from its context to finished, keeping its summary current and leaving session notes
@@ -34,4 +34,4 @@ Copy the folders in `skills/` to where your agent reads skills, such as `.agents
 
 ## Changing the skills
 
-This repository is built by Relay (OOsamanOO/Huokan-task-tracker, `backend/agent_kit` and `backend/plugins.py`). Change the skills there: see `AGENTS.md`.
+This repository is built by Relay (Houkan-LLC/Huokan-task-tracker, `backend/agent_kit` and `backend/plugins.py`). Change the skills there: see `AGENTS.md`.

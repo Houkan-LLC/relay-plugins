@@ -1,11 +1,11 @@
 {
   "name": "relay",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Work in Relay, your team's task tracker: give tasks, do them from plan to review, hand them off and review work. Connects to Relay's MCP server.",
   "author": {
     "name": "Relay"
   },
-  "homepage": "https://huokan-task-tracker-senvu.ondigitalocean.app",
+  "homepage": "https://houkantracker.org",
   "keywords": [
     "relay",
     "tasks",
