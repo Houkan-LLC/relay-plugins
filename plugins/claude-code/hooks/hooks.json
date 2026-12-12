@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Relay: your context was just compacted. If you are working on a Relay task, call get_task for it and read its summary and discussion before you continue, and keep its summary current with post_update.'"
+            "command": "echo 'Relay: your context was just compacted. If you are working on a Relay task, call get_task for it and read its summary, session notes and discussion before you continue, and keep its summary current with post_update.'"
           }
         ]
       }

@@ -1,11 +1,11 @@
-# Relay for Claude Code, Codex and other agents (1.0.0)
+# Relay for Claude Code, Codex and other agents (2.1.1)
 
 Skills that teach your agent how your team works in Relay, and the connection to Relay's MCP server:
 https://huokan-task-tracker-senvu.ondigitalocean.app/api/mcp
 
-- give-task: turns what you want into clear tasks, asking plain questions with suggested answers
-- do-task: takes a task from where it stands to finished, keeping its summary current
-- hand-off: pushes the work and leaves a summary the next person starts from
+- give-task: turns what you want into clear tasks, or milestones, asking plain questions with suggested answers
+- do-task: takes a ready task from its context to finished, keeping its summary current and leaving session notes
+- hand-off: pushes the work and leaves a summary and a session note the next person starts from
 - review-work: checks plans and finished work against the objectives
 
 ## Install
