@@ -14,6 +14,8 @@ The person decides; you prepare the decision. Recommend approve or send back, wi
    A person reviewing work they asked for as a client judges by what they can see: show them each objective and its check in plain words, say exactly what the team tested and how, in the report's own terms, and what is left for them to try, then ask whether it does what they asked. Leave pull requests and checks to the team.
 5. **A task split into milestones.** Each milestone waits for whoever created it, usually a manager, and the whole task waits for whoever asked for it when its last milestone is done. Check each objective across the milestones that serve it (`milestones.by_objective`). Accept it, which also accepts its milestones still waiting, or reopen it with what is missing: someone adds a milestone for that.
 
+6. **Accepted, not merged.** Accepted work waits to merge until its code is in the main branch (`get_task`'s `delivery`); `get_project` lists it under `waiting_to_merge`. Accepting is not merging: remind whoever did it, with the person's yes, to merge it.
+
 Feedback names the objective, what you saw, and what would make it pass. Never accept work whose checks are failing.
 
 Done when nothing is left under `waiting_for_your_review`, or the person has decided on each item you showed them.

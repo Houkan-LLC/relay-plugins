@@ -68,11 +68,22 @@ Whenever you stop working, leave a `session_note` with `post_update` (with `comp
 
 ## 5. Finish
 
-1. `get_task` and read `code`: your last commit is pushed (`summary_commit`), the pull request is open or merged and its checks are not failing. Fix failing checks first. Every task under `linked_tasks.needs` is done: until then `complete_task` refuses.
+1. `get_task` and read `code`: your last commit is pushed (`summary_commit`), the pull request is ready for review (out of draft) or merged, and its checks are not failing. Fix failing checks first. Every task under `linked_tasks.needs` is done: until then `complete_task` refuses.
 2. `complete_task` with the report (what changed, for whom), the pull request or commit link, `checks` (for every objective, how you checked it, or the words of whoever gave the task confirming it), a `session_note` of this last session, and a `summary` saying how it ended. Steps you did not tick are ticked with it. The tasks that come after this one read that summary and note.
 
 An objective only someone on site can check (a device, a place) is the reviewer's to confirm: say so in its check and complete the task, rather than waiting.
 
 Done when every objective has a check and the task shows as waiting for review or done. A finished milestone shows its parent's progress; the last one sends the parent to review.
+
+## 6. Merge, and record the deploy
+
+Accepted work is done only once its code is in the main branch. `get_task`'s `delivery` says where it stands (`stage` "waiting to merge" until then), and `get_briefing` lists yours under `your_work_waiting_to_merge`. Relay never merges or deploys: you do, with the person you work for, and you see the conflicts on the way.
+
+1. Bring in the latest main first (`git fetch`, then merge `origin/main` into your branch, so pushed history stays as it is), settle conflicts with the person you work for, run the tests and push.
+2. Merge the way your team does: merge the pull request into main, or merge and push main. Relay sees both. A merge it can't see (squashed by hand, a repository Relay gets no news from) goes in `post_update` `merged` with the commit on main; a result with a `note` means Relay hasn't seen that commit on main yet: push main.
+3. Conflicts you can't settle are a blocker: tell the person you work for, and with their yes `post_update` with `blocked` saying "conflicts with main" and which files.
+4. Where the project records deploys (`get_project` `records_deploys`) and you deployed, record it: `manage_project` `record_deploy` with the tasks the deploy put live (`task_ids`; left out, every task `waiting_to_deploy`) and the `commit` that went live.
+
+Done when `delivery.stage` is "done" or "live", or "waiting to deploy" where someone else deploys.
 
 To stop before finishing, use the hand-off skill.
