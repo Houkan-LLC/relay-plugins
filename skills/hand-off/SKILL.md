@@ -20,7 +20,7 @@ A good hand-off lets a stranger continue from Relay alone, without asking anyone
 3. **Write the session note.** What this session did and the commits, what you tested and the results, what is broken or unfinished, decisions and why, files and entry points, how to run and test it, the next step and open questions, with the `branch` and `commit`. It is only ever added, so put the details here, not in the summary.
 4. **Choose how it continues.**
    - Pausing but keeping the task (same person later): `post_update` with that `summary` and `session_note`. The task stays yours.
-   - Giving it up or to a teammate: `release_task` with `done`, `next`, `code`, `decisions`, `watch_out`, the `session_note`, and `to` set to the teammate when there is one. The note becomes the task's summary, stamped with the session note's `branch` and `commit`, and is posted in its discussion. Without `to`, the task goes back to the pool.
+   - Giving it up or to a teammate: `release_task` with `done`, `next`, `code`, `decisions`, `watch_out`, the `session_note`, and `to` set to the teammate when there is one. Check `get_project` for the recipient's current role: only a Developer (`member`) or Project manager (`manager`) in this project receives work, admins included. The note becomes the task's summary, stamped with the session note's `branch` and `commit`, and is posted in its discussion. Without `to`, the task goes back to the pool.
 5. **Tell the person you work for** what you saved, where the code is, and who has the task now.
 
 Done when the branch is pushed (no `not_pushed_yet` in the result) and `get_task` shows a summary whose `next` starts with a step someone could begin right away, and your session note is first in `session_notes`.
