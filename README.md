@@ -1,9 +1,9 @@
-# Relay for Claude Code, Codex and other agents (3.0.0)
+# Relay for Claude Code, Codex and other agents (3.1.0)
 
 Skills that teach your agent how your team works in Relay, and the connection to Relay's MCP server:
 https://houkantracker.org/api/mcp
 
-- give-task: turns what you want into clear tasks, or milestones, asking plain questions with suggested answers
+- give-task: learns the project and its code, raises conflicts, and asks questions in rounds, plain for Task givers and technical for managers, each with a suggested answer, before it writes clear tasks
 - do-task: takes a ready task from its context to finished, keeping its summary current and leaving session notes
 - hand-off: pushes the work and leaves a summary and a session note the next person starts from
 - review-work: checks plans and finished work against the objectives
@@ -23,6 +23,8 @@ This repository is public: anyone can install from it with git, without a GitHub
 1. `codex plugin marketplace add Houkan-LLC/relay-plugins`
 2. `codex plugin add relay@relay`
 3. `codex mcp login relay` and sign in to Relay.
+
+Optional: `codex features enable default_mode_request_user_input` lets Codex ask give-task's questions in a box you pick answers from (a Codex feature still in development). Without it, Codex asks in text.
 
 **Other agents**
 
