@@ -1,6 +1,6 @@
 {
   "name": "relay",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "Work in Relay, your team's task tracker: give tasks, do them from plan to review, hand them off and review work. Connects to Relay's MCP server.",
   "author": {
     "name": "Relay"

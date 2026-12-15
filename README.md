@@ -1,12 +1,12 @@
-# Relay for Claude Code, Codex and other agents (3.1.0)
+# Relay for Claude Code, Codex and other agents (4.0.0)
 
 Skills that teach your agent how your team works in Relay, and the connection to Relay's MCP server:
 https://houkantracker.org/api/mcp
 
 - give-task: learns the project and its code, raises conflicts, and asks questions in rounds, plain for Task givers and technical for managers, each with a suggested answer, before it writes clear tasks
-- do-task: takes a ready task from its context to finished, keeping its summary current and leaving session notes
-- hand-off: pushes the work and leaves a summary and a session note the next person starts from
-- review-work: checks plans and finished work against the objectives
+- do-task: takes a ready task from its context to finished, keeping its summary current and leaving session notes. Shares a task with teammates (splits it when that is safe and you agree, or takes turns), and puts designs on its storyboard for approval or a choice
+- hand-off: pushes the work and leaves a summary and a session note the next person starts from, or stops for now so a teammate can continue
+- review-work: checks plans and finished work against the objectives, and helps choose between designs and versions
 
 ## Install
 

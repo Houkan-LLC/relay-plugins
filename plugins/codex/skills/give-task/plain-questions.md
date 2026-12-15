@@ -19,7 +19,8 @@ Once the outcome is clear, these open up:
 6. **Done looks like** (in the last round, as how they will check it): two to four objectives, each something they can see or try, each with a check they could do themselves ("Tick every duty and the screen turns green"). A check names what they see, never versions, builds, browsers or settings.
 7. **When they need it**: a date it must be done by, or no fixed date. Recommend from what they said about urgency; a date becomes `deadline_at`.
 8. **How urgent**: urgent, high, normal or low. Recommend normal unless something waits on it.
-9. **Done first**: another task that has to be finished before this one, from the tasks you found. Skip it with `own_tasks_only`.
+9. **Seeing it first**, when how it looks matters to them: whether they want to see pictures and say yes, or choose between two or three looks, before it is built. Write their answer in the description; the team puts the pictures on the task's storyboard and they answer there.
+10. **Done first**: another task that has to be finished before this one, from the tasks you found. Skip it with `own_tasks_only`.
 
 ## Something that went wrong
 

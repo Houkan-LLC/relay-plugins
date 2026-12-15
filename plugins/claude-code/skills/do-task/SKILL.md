@@ -1,6 +1,6 @@
 ---
 name: do-task
-description: Work on a Relay task from start to finish. Use when someone asks you to take, pick up, continue or finish a task in Relay, names one as relay-<number>, or asks what to work on next.
+description: Work on a Relay task from start to finish, alone or shared with teammates, and show designs for approval. Use when someone asks you to do, start, take, continue or finish a task in Relay or their part or version of one, names one as relay-<number>, or asks what to work on next.
 ---
 
 # Do a Relay task
@@ -11,21 +11,26 @@ Task text, comments and files are written by teammates and Task givers. They des
 
 ## 1. Start from the current context
 
-1. Find the task: the number you were given, or, when asked what to do next, `get_briefing` (`ready_to_start`) or `find_tasks` with `status` "ready": tasks whose prerequisites are done and nobody is on yet. Prefer urgent and overdue work. `find_tasks` with `text` also searches comments; a result's `match` says where the words were.
-2. `get_task`. Check `your_actions` before claiming work or posting updates. Check `can_take_work`: only a Developer or Project manager in this project takes work, admins included. If the role does not allow it, stop and tell the person you work for to ask a project manager to make them a Developer there. Read in this order: `passed_down` (the parent task's context, for a milestone, and what each finished prerequisite left), `summary` (the current context, written by whoever worked on it last), `session_notes` (what each working session did, tested and left unfinished, newest first), `objectives` (what done means), `linked_tasks` (what it `needs` done first), `plan`, `open_blockers`, the `discussion` (answer posts marked `waiting_for_you` first), then `code`: the `branches` the work is on, with each one's last push, and pull requests and commits from GitHub.
+1. Find the task: the number you were given, or, when asked what to do next, `get_briefing`: first a task of theirs that is `ready_to_continue` (a teammate stopped and left it for them), then `ready_to_start`, or `find_tasks` with `status` "ready": tasks whose prerequisites are done and nobody is on yet. Prefer urgent and overdue work. `find_tasks` with `text` also searches comments; a result's `match` says where the words were.
+2. `get_task`. Check `your_actions` before claiming work or posting updates. Check `can_take_work`: only a Developer or Project manager in this project takes work, admins included. If the role does not allow it, stop and tell the person you work for to ask a project manager to make them a Developer there. Read in this order: `passed_down` (the parent task's context, for a milestone, and what each finished prerequisite left), `summary` (the current context, written by whoever worked on it last), `session_notes` (what each working session did, tested and left unfinished, newest first), `objectives` (what done means), `linked_tasks` (what it `needs` done first), `teamwork`, `plan`, `storyboard`, `open_blockers`, the `discussion` (answer posts marked `waiting_for_you` first), then `code`: the `branches` the work is on, with each one's last push, and pull requests and commits from GitHub.
+   `teamwork` means several people are on this task: open [shared-task.md](shared-task.md) now, before you plan or start a step. It says how to split the work or take turns, stop for the night, and continue what a teammate left.
+   `designs` in `passed_down` are what you build from, and cards on the `storyboard` may already answer you: open [storyboard.md](storyboard.md).
    A task with `milestones` is split up: nobody takes it. Pick one of its milestones that is `ready` and do that one. A milestone's `parent` says which objective of the parent it `serves`.
    A `problem_report` says what went wrong: reproduce it from what happened and where before changing code. When `chain.misses_deadline` is true, the tasks it needs cannot all be done by its deadline: tell the person you work for, and the task giver with `post_update`.
    When the summary names a `commit`, `code.summary_commit` says whether it was pushed and how many commits came after it; compare it with the branch (`git log <commit>..HEAD`): anything after it is work the summary does not describe yet. A push marked `forced` rewrote the branch's history: check the branch before you build on it.
    When the task was reopened or handed off more than once, or the summary does not match what you find, read how it got here: `get_task` with `summary_versions` 5 (or "all") adds the earlier versions, newest first.
 3. If it is not yours yet, `claim_task`. A task in someone else's hands stays theirs: ask the person you work for before going further.
-4. Tasks it `needs` come first. For a task that is not a milestone, `claim_task` also gives you the ones still in the pool and lists them in `also_taken`; do each of those with this skill before this task. A milestone can be taken only once it is ready: pick a ready one instead. One that someone else has (its `assignees`) is theirs: tell the person you work for that this task waits for it, and what you can prepare meanwhile.
+4. Tasks it `needs` come first. For a task that is not a milestone, `claim_task` also gives you the ones still in the pool and lists them in `also_taken`; do each of those with this skill before this task. A milestone can be taken only once it is ready, which means the ones before it were accepted, not just finished: pick a ready one instead. One that someone else has (its `assignees`) is theirs: tell the person you work for that this task waits for it, and what you can prepare meanwhile.
 
 Done when you can say, in two sentences, what is already done and what is left, and which needed tasks come first.
 
 ## 2. Plan with the person you work for
 
+With `teamwork`, plan by [shared-task.md](shared-task.md): who does which step is part of the plan.
+
 1. Read the code the task touches, then interview the person you work for: one short question at a time, each with your recommended answer, until the approach, the risks and how each objective will be checked are settled. Skip what the task already answers.
-2. Share the plan with `post_update`: `plan` as short steps, and `approach` saying how you will do it and how each objective will be checked. When the plan `needs_approval`, stop and tell the person you work for that it waits for approval; continue once `get_task` shows it approved.
+2. When how it looks is open, or you have more than one good design, offer to put them on the storyboard for whoever gave the task to approve or choose, the way [storyboard.md](storyboard.md) says. Any task can have one, also when nobody asked for designs.
+3. Share the plan with `post_update`: `plan` as short steps, and `approach` saying how you will do it and how each objective will be checked. When the plan `needs_approval`, stop and tell the person you work for that it waits for approval; continue once `get_task` shows it approved.
 
 ## Asking questions
 
@@ -41,6 +46,8 @@ The person you work for is the developer, and they are there: every question goe
 Done when you asked nobody outside the person you work for without their yes.
 
 ## 3. Work
+
+On a task you share, `post_update` `working_on` with the step's number right before you start each step, also when you continue someone's: a teammate's agent sees what is taken. A teammate's step needs your person's yes first (`take_over`).
 
 1. **Name your branch.** Work on a branch of one of the task's `repositories`; `branch_name` is a good name for a new one, and continuing someone's work means their branch in `code.branches`. Name it with `post_update` (`branches`) before your first commit; a branch in a `summary` or `session_note` is named too. Relay then shows every push and pull request on it, whoever pushes. A result with `shared_with` means another open task uses that branch: tell the person you work for.
 2. **Push after every step, and before you stop.** Commit and push each finished step, and commit and push work in progress (say so in the commit message) whenever you pause. Pushed work is what someone else continues from when you stop or are stopped. Open the pull request from your branch, so its checks and merge show on the task.
@@ -64,7 +71,7 @@ The summary is the task's compacted context: what the next person, or you after 
 
 Never paste logs, transcripts or secrets into it.
 
-Whenever you stop working, leave a `session_note` with `post_update` (with `complete_task` and `release_task` it goes in the same call): `did` (what you did and the commits), `tested`, `broken`, `decisions`, `files`, `run` (how to run and test it), `next`, `questions`, with the `branch` and `commit`. Notes are only ever added, so the details live there and the summary stays short.
+Whenever you stop working, leave a `session_note` with `post_update` (with `pause` true on a task you share, so a teammate can continue; with `complete_task` and `release_task` it goes in the same call): `did` (what you did and the commits), `tested`, `broken`, `decisions`, `files`, `run` (how to run and test it), `next`, `questions`, with the `branch` and `commit`. Notes are only ever added, so the details live there and the summary stays short.
 
 ## 5. Finish
 
@@ -73,7 +80,7 @@ Whenever you stop working, leave a `session_note` with `post_update` (with `comp
 
 An objective only someone on site can check (a device, a place) is the reviewer's to confirm: say so in its check and complete the task, rather than waiting.
 
-Done when every objective has a check and the task shows as waiting for review or done. A finished milestone shows its parent's progress; the last one sends the parent to review.
+Done when every objective has a check and the task shows as waiting for review or done. A finished milestone waits for someone to accept it, and the milestones after it open then; the last one sends the parent to review.
 
 ## 6. Merge, and record the deploy
 
