@@ -47,4 +47,4 @@ Go on with the steps the answer cannot change. `get_task`'s `storyboard` has eac
 
 ## Build from a design that was chosen before
 
-`passed_down` has the `designs` settled on the tasks this one needs. Open every one before you plan: `read_file` with its `document_id`, and its `url`. That design is what you build; where you cannot match it, ask the person you work for.
+`passed_down` has the `designs` settled on the tasks this one needs, and on the ones those needed. Open every one before you plan: `read_file` with its `document_id`, and its `url`. That design is what you build; where you cannot match it, ask the person you work for.
