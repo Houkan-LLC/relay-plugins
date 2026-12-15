@@ -55,12 +55,17 @@ Coming back to your own stop is the same: read what happened since, then `workin
 
 When your steps are done and a teammate's are not, write the `summary`, tell the person you work for, and offer to take a step with nobody's name. The last one to finish checks the whole, every objective of it, and calls `complete_task`; it is refused while a teammate has an open step.
 
+### A closer look at a teammate's part
+
+`get_task` with `person` gives one teammate's work alone: their steps, summary, session notes, cards and branches. Use it when your part meets theirs, or the person you work for asks what they did.
+
 ## Mode `versions`: one each
 
 Each person makes the whole task their own way, and one version is chosen at the end.
 
 - `plan`, `summary` and `branch_name` are your own version's. Plan, push and tick as if you were alone.
-- Make it yours: `versions` says how far the others are, and their branches and plans stay unread, so the choice is between different ideas.
+- Make it yours: `versions` says how far the others are. Their plans, notes and branches stay unread while you work, so the choice is between different ideas.
+- Open another version when the person you work for asks about it ("how did Kian do the phone layout?"): `get_task` with `person` gives that version's plan, approach, summary, session notes, report, cards and branches. Answer what they asked. When they want something of it in their own version, write what you took, and whose it is, in the summary's `decisions`.
 - Show it: when the result can be seen, put it on the storyboard ([storyboard.md](storyboard.md)).
 - `complete_task` finishes your version. When you change it after that, finish it again the same way: whoever chooses compares the newest report.
 - When yours is chosen, merge it as step 6 of the skill says. When another is, leave your branch as it is: it is kept.

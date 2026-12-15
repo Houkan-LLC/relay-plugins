@@ -25,11 +25,22 @@ Cards to compare go up in one call: choosing one sets the others aside.
 
 Done when the result lists the cards and who was `asked`.
 
+## Change what is up
+
+What is up stays up: `storyboard` in `post_update` works on it by its number, with nothing uploaded again. `get_task`'s `storyboard` has each question's `ask_id` and each card's `card_id`.
+
+- **One more option** for a question that is still open: the new `cards`, with `add_to` set to its `ask_id`. They join the same choice. When something was already chosen there, ask a new question.
+- **Ask about cards that were only shown**: `ask_about` with their `card_id`s, and the `ask` and `message` of the question.
+- **Fix a title, note or link**: `edit` with the `card_id` and what changes. Only the person who put the card up, or a manager, can.
+- **Another picture**: a new card with `replaces`.
+
+The first two ask someone else something, so they wait for a yes like any question.
+
 ## While it waits, and after
 
 Go on with the steps the answer cannot change. `get_task`'s `storyboard` has each card's `state`, `answer` and comments, and `get_briefing` shows `cards_to_change`. Read comments on a card in the `discussion` (`about_card`), and answer with `post_update` `card_id` and `text`.
 
-- **Changes asked**: make them, and put up the new picture with `replaces` set to the card. It goes back into the same question, and the earlier take is kept.
+- **Changes asked**: make them, and put up the new picture with `replaces` set to the card. It goes back into the same question, and the earlier take is kept. When only the words or the link were wrong, `edit` answers it.
 - **Chosen or approved**: build that one. Write what was chosen, and by whom, in the summary's `decisions`.
 - **Not chosen**: leave it. It stays on the storyboard.
 - **Shortlisted**: not decided yet.
