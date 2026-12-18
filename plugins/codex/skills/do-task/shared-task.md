@@ -28,7 +28,7 @@ Done when the plan says who does each step, or says you take turns.
 2. Mark it: `post_update` with `working_on` and the step's number. Yours are the steps with your name, and the ones with nobody's.
 3. A step that belongs to a teammate is open to you once they stopped (`stopped_for_now`). Otherwise ask the person you work for, with what you see: "Kian is on step 3 since Tuesday and the last push was Wednesday. Shall I ask them, or take it over?" Send `take_over` true only on that yes; the teammate is told.
 4. Split work goes on your own branch: `your_branch_name` is a good name. Taking turns means one branch for everyone: pull before you start, push after every step.
-5. To change the plan, read it again first and send it whole, with your teammates' steps word for word: the same text keeps its tick and its person. Changing a teammate's step, or who has it, is a question for the person you work for; on their yes, send `take_over` with the plan.
+5. To change the plan, read it again for the step numbers, then send `plan_changes` with only the steps you `add`, `change` or `remove`: everyone else's stay as they are. Changing a teammate's step, or who has it, is a question for the person you work for; on their yes, send `take_over` with it.
 
 Done when the step is pushed and ticked with `steps_done`.
 
