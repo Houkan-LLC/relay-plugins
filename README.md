@@ -1,4 +1,4 @@
-# Relay for Claude Code, Codex and other agents (6.0.0)
+# Relay for Claude Code, Codex and other agents (6.1.0)
 
 Skills that teach your agent how your team works in Relay, and the connection to Relay's MCP server:
 https://houkantracker.org/api/mcp
